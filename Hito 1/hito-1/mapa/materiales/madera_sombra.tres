@@ -1,14 +1,25 @@
-[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dwb0wmcos37xr"]
 
-[ext_resource type="Texture2D" path="res://mapa/texturas/vetas_madera.png" id="1_4nbce"]
-[ext_resource type="Texture2D" path="res://mapa/texturas/madera_normal.png" id="2_bh4em"]
-[ext_resource type="Shader" path="res://mapa/superficie_sucia.gdshader" id="s_sucia"]
-[ext_resource type="Texture2D" path="res://mapa/texturas/mugre_ruido.png" id="t_ruido"]
-[ext_resource type="Texture2D" path="res://mapa/texturas/mugre_chorreos.png" id="t_chorreo"]
+[ext_resource type="Texture2D" uid="uid://dei3j7vc21f7v" path="res://mapa/texturas/vetas_madera.png" id="1_4nbce"]
+[ext_resource type="Texture2D" uid="uid://bltdx28l6e3mm" path="res://mapa/texturas/madera_normal.png" id="2_bh4em"]
+[ext_resource type="Shader" uid="uid://dfoifuc5jlqaq" path="res://mapa/superficie_sucia.gdshader" id="s_sucia"]
+[ext_resource type="Texture2D" uid="uid://n5sh4tccsxcf" path="res://mapa/texturas/mugre_chorreos.png" id="t_chorreo"]
+[ext_resource type="Texture2D" uid="uid://crxx06bt2gyh0" path="res://mapa/texturas/mugre_ruido.png" id="t_ruido"]
 
 [resource]
 resource_name = "madera_sombra"
+render_priority = 0
 shader = ExtResource("s_sucia")
+shader_parameter/mugre_ruido = ExtResource("t_ruido")
+shader_parameter/mugre_chorreos = ExtResource("t_chorreo")
+shader_parameter/mugre = 0.55
+shader_parameter/descascarado = 0.0
+shader_parameter/color_debajo = Color(0.52, 0.48, 0.41, 1)
+shader_parameter/humedad_altura = 0.0
+shader_parameter/grietas = 0.1
+shader_parameter/desaturar = 0.15
+shader_parameter/niveles_piso = Vector2(-0.4, 2.35)
+shader_parameter/niveles_techo = Vector2(2.25, 5.19)
 shader_parameter/tinte = Color(0.3, 0.22, 0.16, 1)
 shader_parameter/textura = ExtResource("1_4nbce")
 shader_parameter/textura_normal = ExtResource("2_bh4em")
@@ -16,11 +27,5 @@ shader_parameter/normal_fuerza = 0.7
 shader_parameter/rugosidad = 0.85
 shader_parameter/metalico = 0.0
 shader_parameter/escala_uv = Vector3(1.8, 1.8, 1.8)
+shader_parameter/desfase_uv = Vector3(0, 0, 0)
 shader_parameter/nitidez = 4.0
-shader_parameter/mugre_ruido = ExtResource("t_ruido")
-shader_parameter/mugre_chorreos = ExtResource("t_chorreo")
-shader_parameter/mugre = 0.55
-shader_parameter/descascarado = 0.0
-shader_parameter/grietas = 0.1
-shader_parameter/humedad_altura = 0.0
-shader_parameter/desaturar = 0.15

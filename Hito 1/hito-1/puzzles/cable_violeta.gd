@@ -16,7 +16,7 @@ func _ready() -> void:
 	if _material == null:
 		_material = ShaderMaterial.new()
 		_material.shader = SHADER
-		_material.set_shader_parameter("light_channel", 2)
+		_material.set_shader_parameter("light_channel", 0)
 		_material.set_shader_parameter("unshaded_look", true)
 		_material.set_shader_parameter("albedo", color)
 	for i in puntos.size() - 1:

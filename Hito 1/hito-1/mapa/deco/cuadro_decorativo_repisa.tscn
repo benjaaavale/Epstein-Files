@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cuvge5djjysa8"]
+
+[ext_resource type="Material" path="res://mapa/materiales/marco_dorado.tres" id="1_hmmn3"]
+[ext_resource type="Material" uid="uid://dwb0wmcos37xr" path="res://mapa/materiales/madera_sombra.tres" id="2_64bm0"]
+[ext_resource type="Texture2D" uid="uid://bk0mehaaht8i5" path="res://assets varios/Angeles.jpg" id="3_hmmn3"]
+
+[sub_resource type="BoxMesh" id="mesh0"]
+size = Vector3(0.82, 0.07, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh1"]
+size = Vector3(0.82, 0.07, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh2"]
+size = Vector3(0.07, 0.95, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh3"]
+size = Vector3(0.07, 0.95, 0.05)
+
+[sub_resource type="BoxMesh" id="mesh4"]
+size = Vector3(0.7, 0.95, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_64bm0"]
+size = Vector3(0.7099261, 0.07, 0.0074218754)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2iw6b"]
+size = Vector3(0.18453124, 0.07, 0.05)
+
+[node name="Cuadro_decorativo_repisa" type="Node3D" unique_id=777205064]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+
+[node name="Node3D" type="Node3D" parent="." unique_id=2048116223]
+transform = Transform3D(1, 0, 0, 0, 0.9645575, 0.26387307, 0, -0.26387307, 0.9645575, 0, 0, 0)
+
+[node name="P0" type="MeshInstance3D" parent="Node3D" unique_id=2042129080]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0.4999999, 0.019999988)
+material_override = ExtResource("1_hmmn3")
+mesh = SubResource("mesh0")
+
+[node name="P1" type="MeshInstance3D" parent="Node3D" unique_id=1466263878]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, -0.49999994, 0.019999996)
+material_override = ExtResource("1_hmmn3")
+mesh = SubResource("mesh1")
+
+[node name="P2" type="MeshInstance3D" parent="Node3D" unique_id=1371638655]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, -0.375, 0, 0.019999996)
+material_override = ExtResource("1_hmmn3")
+mesh = SubResource("mesh2")
+
+[node name="P3" type="MeshInstance3D" parent="Node3D" unique_id=399387109]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0.375, 0, 0.019999996)
+material_override = ExtResource("1_hmmn3")
+mesh = SubResource("mesh3")
+
+[node name="P4" type="MeshInstance3D" parent="Node3D" unique_id=2089504299]
+transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 0.9999998, 0, 0, 0)
+material_override = ExtResource("2_64bm0")
+mesh = SubResource("mesh4")
+
+[node name="P5" type="MeshInstance3D" parent="Node3D" unique_id=1558732848]
+transform = Transform3D(-3.9754486e-08, -1.0000001, 1.8173365e-08, 0.7675364, -4.2162306e-08, -0.64100814, 0.6410074, -1.1534295e-08, 0.76753795, 2.9387369e-08, -0.13990483, -0.21881953)
+material_override = ExtResource("1_hmmn3")
+mesh = SubResource("BoxMesh_64bm0")
+
+[node name="P6" type="MeshInstance3D" parent="Node3D" unique_id=127756276]
+transform = Transform3D(1, 4.440892e-16, -8.881784e-16, 1.6061646e-15, 1.0000007, -8.940697e-08, 4.4003203e-16, 5.9604645e-08, 1.0000007, -0.0005991906, 0.09300846, -0.0011555068)
+material_override = ExtResource("1_hmmn3")
+mesh = SubResource("BoxMesh_2iw6b")
+
+[node name="Sprite3D" type="Sprite3D" parent="Node3D" unique_id=1835585424]
+transform = Transform3D(0.07, 0, 0, 0, 0.06999999, 0, 0, 0, 0.09999999, 0, 9.313226e-10, 0.0448358)
+texture = ExtResource("3_hmmn3")
