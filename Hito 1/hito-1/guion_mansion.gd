@@ -1,6 +1,6 @@
 extends Node
 
-## Guion de la mansion Ebner: introduccion, objetivos, monologos y sustos.
+## Guion de la mansion Ebner: introduccion, objetivos y sustos.
 ##
 ## Recorrido (cada paso usa lo que dio el anterior):
 ##  1. Cuarto de servicio: filtro ROJO en la mesa -> pisadas de sangre -> llave sobre una caja.
@@ -87,8 +87,6 @@ func _ready() -> void:
 	_nota = get_node_or_null(nota_path) as Leible
 	_presencia = get_node_or_null(presencia_path) as Node3D
 	_player.evento.connect(_on_evento)
-	_linterna.bateria_agotada.connect(func() -> void:
-		_decir_una_vez("bateria_agotada", ["Se agotó... la luz blanca vuelve sola, pero los colores necesitan pilas."]))
 	_linterna.sin_bateria.connect(func() -> void: _hud.toast("Sin batería", "LA LUZ DE COLOR NO ENCIENDE"))
 	# si la mansion tiene su menu, se espera a que el jugador entre
 	var menu := get_parent().get_node_or_null("MenuInicio")
@@ -98,11 +96,6 @@ func _ready() -> void:
 	if mostrar_intro:
 		await _intro()
 	_actualizar_objetivo()
-	await get_tree().create_timer(1.0).timeout
-	_decir_una_vez("despertar", [
-		"¿Dónde... estoy?",
-		"Mi linterna se siente rara. Alguien le cambió el cabezal: tiene un soporte para filtros.",
-	])
 
 
 # ---------- objetivos ----------
@@ -136,7 +129,7 @@ func _actualizar_objetivo() -> void:
 	_hud.objetivo(o)
 
 
-# ---------- monologos por lugar y por luz ----------
+# ---------- triggers por lugar y por luz ----------
 
 func _process(delta: float) -> void:
 	if not _en_marcha or _intro_activa or _linterna == null:
@@ -146,42 +139,15 @@ func _process(delta: float) -> void:
 		return
 	_revisar = 0.2
 	var pos: Vector3 = _player.global_position
-	if _linterna.current_channel != Linterna.Channel.WHITE:
-		_decir_una_vez("primer_color", ["Esta luz... muestra cosas que antes no estaban."])
-	if _linterna.bateria < 20.0:
-		_decir_una_vez("bateria_baja", ["La linterna se está debilitando. Los colores gastan la batería."])
 	_sustos(pos)
-	if Interactuable.iluminado(_linterna, RASTRO, Linterna.Channel.RED, 7.0):
-		_decir_una_vez("pisadas", ["Pisadas... con sangre.", "Alguien caminó descalzo por aquí. Voy a seguirlas."])
-	if Interactuable.iluminado(_linterna, LLAVE_CAJA, Linterna.Channel.RED, 5.0):
-		_decir_una_vez("llave_vista", ["¿Eso estaba ahí antes?"])
-	if _salio and pos.distance_to(PUERTA_PRINCIPAL) < 3.0:
-		_decir_una_vez("puerta_principal", ["La puerta principal. Por ahí entré."])
-	if _salio and pos.distance_to(TRAMPA) < 2.8:
-		_decir_una_vez("trampa", ["Una llave dorada, a la vista de cualquiera...", "Demasiado fácil."])
-	if pos.distance_to(SALON) < 4.5:
-		_decir_una_vez("salon", ["El salón. Los retratos están todos torcidos."])
 	if Interactuable.iluminado(_linterna, RETRATOS, Linterna.Channel.RED, 7.0):
-		if _decir_una_vez("retratos", ["Números romanos... uno en cada retrato.", "¿El orden en que se fueron?"]):
+		if not _dicho.has("retratos"):
+			_dicho["retratos"] = true
 			_actualizar_objetivo()
 	if Interactuable.iluminado(_linterna, CODIGO, Linterna.Channel.BLUE, 7.0):
-		if _decir_una_vez("codigo", ["Cero... cuatro... uno... siete.", "«El cofre duerme arriba, junto a su cama.»"]):
+		if not _codigo_visto:
 			_codigo_visto = true
 			_actualizar_objetivo()
-	if pos.distance_to(TABLERO) < 3.0:
-		_decir_una_vez("tablero", ["Un tablero eléctrico con tres palancas.", "Si bajo la equivocada... mejor saber hacia dónde van los cables."])
-	if Interactuable.iluminado(_linterna, CABLES, Linterna.Channel.VIOLET, 7.0):
-		_decir_una_vez("cables", ["Cables... solo se ven con esta luz. Se cruzan.", "Tengo que seguir el que llega a la puerta."])
-	if pos.distance_to(ESCALERA_ARRIBA) < 2.5:
-		_decir_una_vez("arriba", ["El segundo piso. Huele a humedad... y a algo peor."])
-	if pos.distance_to(COFRE) < 3.0:
-		_decir_una_vez("cofre_visto", ["Un cofre con candado de cuatro números."])
-	if _linterna.combo_unlocked and not _muro_este and pos.distance_to(MURO_ESTE) < 4.0:
-		_decir_una_vez("muro_cerca", ["Esta pared... el papel es distinto.", "«La pared miente.»"])
-	if _linterna.combo_unlocked and pos.distance_to(MURO_OESTE) < 3.5:
-		_decir_una_vez("muro_oeste", ["Aquí también hay algo raro en la pared."])
-	if _muro_este and pos.distance_to(ALTAR) < 4.0:
-		_decir_una_vez("altar", ["Un altar...", "Y seis sillas. Una por cada desaparecido."])
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -198,73 +164,32 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_evento(nombre: String) -> void:
 	match nombre:
-		"filtro_rojo":
-			_decir_una_vez("filtro_rojo", ["Un filtro rojo. Encaja justo en la linterna."])
-		"filtro_azul":
-			_decir_una_vez("filtro_azul", ["Azul. ¿Qué más esconde esta casa?"])
-		"filtro_violeta":
-			_decir_una_vez("filtro_violeta", ["Un filtro violeta... se suma a los otros.", "Con esta luz la pared parece... deshacerse."])
-		"puerta_bloqueada":
-			_decir_una_vez("puerta", ["Está cerrada. Necesito una llave."])
-		"documento_leido":
-			if _nota != null and _nota.leido:
-				_decir_una_vez("nota", ["«Lo que no existe se borra con luz morada.»", "La llave está tras la pared del este."])
-			else:
-				_decir_una_vez("noticia", ["La mansión Ebner... estoy dentro de la casa de la noticia."])
 		"objeto_tomado":
 			var en_mano: Item = _player.inventario[_player.slot_activo]
 			if en_mano != null and en_mano.abre == "salida":
 				_llave_real = true
 				_susto_presencia()
-			elif en_mano != null and en_mano.item_name == "Llave dorada":
-				_decir_una_vez("dorada", ["Brilla demasiado para estar abandonada aquí."])
-			elif en_mano != null and en_mano.es_llave:
-				_decir_una_vez("llave", ["Una llave. Ojalá sea de esa puerta."])
 		"puerta_abierta":
 			if not _salio:
 				_salio = true
-				_decir_una_vez("salida", ["Salí del cuarto. Esta casa es enorme..."])
-		"pila_trampa":
-			_decir_una_vez("pila_trampa", ["¡Ah! Estaba podrida...", "No todo lo que brilla en esta casa ayuda."])
-		"muneca":
-			_decir_una_vez("muneca", ["...La música se cortó.", "¿Esa muñeca me está mirando?"])
-		"ropero_golpes":
-			_decir_una_vez("ropero_golpes", ["Golpes... desde adentro del ropero."])
-		"ropero_abierto":
-			await get_tree().create_timer(2.6).timeout
-			_decir_una_vez("ropero_abierto", ["Estaba... detrás de mí.", "No mires atrás. No mires atrás."])
-		"pila_tomada":
-			_decir_una_vez("pila", ["Pilas. Las voy a necesitar."])
-		"candado_error":
-			_decir_una_vez("candado_error", ["No es esa combinación. El código tiene que estar escrito en algún lado."])
 		"cofre_abierto":
 			_cofre = true
-			_decir_una_vez("cofre", ["Un diario... y otro filtro."])
 		"retratos_error":
 			_sonido(SUSURRO, -10.0)
-			_decir_una_vez("retratos_error", ["Se torcieron otra vez... todos a la vez.", "Ese no era el orden."])
-		"retratos_resueltos":
-			_decir_una_vez("retratos_ok", ["Algo se abrió junto a los cuadros."])
 		"llave_falsa":
 			_susto_llave()
 		"puerta_sin_energia":
 			_puerta_probada = true
-			_decir_una_vez("sin_energia", ["La llave entra, pero no gira. Algo la traba por dentro.", "Escucho un zumbido... ¿electricidad?"])
 		"circuito_error":
 			_player.sacudir(0.03, 0.5)
 			_hud.destello(0.6, 0.8)
-			_decir_una_vez("circuito_error", ["¡Ah! Esa no era.", "Tengo que seguir el cable correcto."])
 		"circuito_ok":
 			_energia = true
-			_decir_una_vez("circuito_ok", ["Algo zumba en la puerta principal. Ahora sí debería girar."])
 		"muro_revelado":
 			var pos: Vector3 = _player.global_position
 			if pos.distance_to(MURO_ESTE) < 6.0:
 				_muro_este = true
-				_decir_una_vez("muro_este", ["La pared... desapareció.", "Hay un cuarto sellado detrás."])
 				_portazo_lejano()
-			else:
-				_decir_una_vez("muro_secreto", ["Un cuarto escondido...", "Sus fotos. Los seis desaparecidos."])
 	_actualizar_objetivo()
 
 
@@ -275,13 +200,10 @@ func _sustos(pos: Vector3) -> void:
 	if _salio and pos.x > -7.5 and pos.y < 2.0:
 		if _una_vez("pasos_arriba"):
 			_sonido_movil(PASOS_ARRIBA, Vector3(-6.0, 3.6, -11.0), Vector3(6.0, 3.6, -11.0), 3.8, 4.0)
-			_hud.decir.call_deferred(["...¿Hay alguien arriba?"])
 	# tres golpes desde afuera de la puerta principal
 	if _salio and pos.distance_to(PUERTA_PRINCIPAL) < 3.5 and _una_vez("golpes_puerta"):
 		_sonido_en(GOLPES_PUERTA, PUERTA_PRINCIPAL + Vector3(0, 0.6, 1.4), 6.0)
 		_player.sacudir(0.015, 0.4)
-		await get_tree().create_timer(2.4).timeout
-		_hud.decir(["¿Quién anda afuera? ¡Ayuda!", "...Nadie contesta."])
 	# el candelabro grande del hall se viene abajo (de vuelta con la luz azul)
 	if _linterna.azul_unlocked and pos.y < 2.0:
 		var dh := Vector2(pos.x - HALL_CENTRO.x, pos.z - HALL_CENTRO.z).length()
@@ -295,7 +217,6 @@ func _sustos(pos: Vector3) -> void:
 			var t := create_tween().set_parallel(true)
 			t.tween_property(silla, "position", silla.position + Vector3(0.1, 0, -0.55), 1.1).set_trans(Tween.TRANS_SINE)
 			t.tween_property(silla, "rotation_degrees:y", silla.rotation_degrees.y + 28.0, 1.1)
-			_hud.decir(["Esa silla... se movió sola."])
 	# una tabla floja del rellano cede bajo los pies
 	if pos.distance_to(TABLA_FLOJA) < 1.6 and _una_vez("tabla"):
 		_sonido_en(TABLA, pos + Vector3(0, -1.0, 0), 6.0)
@@ -304,7 +225,6 @@ func _sustos(pos: Vector3) -> void:
 		var muneca := get_node_or_null(^"../Decorado/MunecaRellano") as Node3D
 		if muneca != null:
 			create_tween().tween_property(muneca, "rotation_degrees:x", 80.0, 0.35).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-		_hud.decir(["¡El piso cruje!", "Cuidado... esta casa se está cayendo a pedazos."])
 	# latido en el cuarto sellado
 	var en_sellado := _muro_este and pos.x > 9.6 and pos.y > 2.0 and not _llave_real
 	if en_sellado and _latido == null:
@@ -352,8 +272,6 @@ func _cae_candelabro() -> void:
 	get_tree().call_group("lamparas", "apagon", 1.5)
 	if c.get("averiada") != null:
 		c.set("averiada", true)
-	await get_tree().create_timer(1.2).timeout
-	_hud.decir(["¡Casi me aplasta!", "...¿Lo soltaron o se cayó solo?"])
 
 
 func _sonido_en(stream: AudioStream, pos: Vector3, db: float) -> void:
@@ -384,7 +302,6 @@ func _sonido_movil(stream: AudioStream, desde: Vector3, hasta: Vector3, segundos
 
 ## Al tomar la llave antigua: las velas se apagan y "Ella" aparece al fondo.
 func _susto_presencia() -> void:
-	_decir_una_vez("llave_real", ["La llave antigua. Pesada... es la de la salida."])
 	await get_tree().create_timer(1.2).timeout
 	get_tree().call_group("lamparas", "apagon", 3.5)
 	_linterna.apagon(1.4)
@@ -393,16 +310,12 @@ func _susto_presencia() -> void:
 	_player.sacudir(0.04, 0.6)
 	if _presencia != null and _presencia.has_method("aparecer"):
 		_presencia.aparecer(4.0)
-	await get_tree().create_timer(1.6).timeout
-	_decir_una_vez("ella", ["¿Quién está ahí?", "...Tengo que salir. Ahora."])
 
 
 func _portazo_lejano() -> void:
 	await get_tree().create_timer(3.0).timeout
 	_sonido_en(PORTAZO, Vector3(0.8, 0.8, 2.5), 8.0)
 	_player.sacudir(0.03, 0.5)
-	await get_tree().create_timer(1.0).timeout
-	_hud.decir(["Un portazo, abajo...", "Ya no estoy solo en la casa. Nunca lo estuve."])
 
 
 ## La llave dorada se parte: apagon, golpe y un susurro.
@@ -414,7 +327,6 @@ func _susto_llave() -> void:
 	_player.sacudir(0.06, 0.8)
 	await get_tree().create_timer(1.4).timeout
 	_sonido(SUSURRO, -4.0)
-	_decir_una_vez("llave_falsa", ["¡Se partió dentro!", "Era una trampa... y no estoy solo aquí."])
 
 
 func _sonido(stream: AudioStream, db: float) -> void:
@@ -424,15 +336,6 @@ func _sonido(stream: AudioStream, db: float) -> void:
 	add_child(p)
 	p.play()
 	p.finished.connect(p.queue_free)
-
-
-## Dice las lineas solo la primera vez. Devuelve true si las dijo ahora.
-func _decir_una_vez(clave: String, lineas: Array) -> bool:
-	if _dicho.has(clave):
-		return false
-	_dicho[clave] = true
-	_hud.decir(lineas)
-	return true
 
 
 # ---------- introduccion ----------

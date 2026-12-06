@@ -1,21 +1,29 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://6lcd4ksfduwc"]
 
-[ext_resource type="Shader" path="res://mapa/superficie_sucia.gdshader" id="s_sucia"]
-[ext_resource type="Texture2D" path="res://mapa/texturas/mugre_piedra.png" id="t_base"]
-[ext_resource type="Texture2D" path="res://mapa/texturas/mugre_ruido.png" id="t_ruido"]
-[ext_resource type="Texture2D" path="res://mapa/texturas/mugre_chorreos.png" id="t_chorreo"]
+[ext_resource type="Shader" uid="uid://dfoifuc5jlqaq" path="res://mapa/superficie_sucia.gdshader" id="s_sucia"]
+[ext_resource type="Texture2D" uid="uid://cpynrmtkn3sh4" path="res://mapa/texturas/mugre_piedra.png" id="t_base"]
+[ext_resource type="Texture2D" uid="uid://n5sh4tccsxcf" path="res://mapa/texturas/mugre_chorreos.png" id="t_chorreo"]
+[ext_resource type="Texture2D" uid="uid://crxx06bt2gyh0" path="res://mapa/texturas/mugre_ruido.png" id="t_ruido"]
 
 [resource]
 resource_name = "tela_sabana"
+render_priority = 0
 shader = ExtResource("s_sucia")
-shader_parameter/tinte = Color(0.62, 0.6, 0.55, 1)
-shader_parameter/textura = ExtResource("t_base")
-shader_parameter/normal_fuerza = 0.0
-shader_parameter/rugosidad = 0.95
-shader_parameter/escala_uv = Vector3(2.0, 2.0, 2.0)
 shader_parameter/mugre_ruido = ExtResource("t_ruido")
 shader_parameter/mugre_chorreos = ExtResource("t_chorreo")
 shader_parameter/mugre = 1.3
-shader_parameter/grietas = 0.0
+shader_parameter/descascarado = 0.0
+shader_parameter/color_debajo = Color(0.52156866, 0.3372549, 0.21568628, 1)
 shader_parameter/humedad_altura = 0.0
+shader_parameter/grietas = 0.0
 shader_parameter/desaturar = 0.25
+shader_parameter/niveles_piso = Vector2(-0.4, 2.35)
+shader_parameter/niveles_techo = Vector2(2.25, 5.19)
+shader_parameter/tinte = Color(0.52156866, 0.3372549, 0.21568628, 1)
+shader_parameter/textura = ExtResource("t_base")
+shader_parameter/normal_fuerza = 0.0
+shader_parameter/rugosidad = 0.95
+shader_parameter/metalico = 0.0
+shader_parameter/escala_uv = Vector3(2, 2, 2)
+shader_parameter/desfase_uv = Vector3(0, 0, 0)
+shader_parameter/nitidez = 6.0

@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c38mup1ld2dtk"]
 
+[ext_resource type="Shader" uid="uid://dfoifuc5jlqaq" path="res://mapa/superficie_sucia.gdshader" id="3_rrraa"]
 [ext_resource type="Material" path="res://mapa/materiales/tela_colchon.tres" id="m0"]
 [ext_resource type="Material" path="res://mapa/materiales/madera_mueble.tres" id="m1"]
-[ext_resource type="Material" path="res://mapa/materiales/tela_sabana.tres" id="m2"]
 
 [sub_resource type="BoxMesh" id="mesh0"]
 size = Vector3(1.6, 0.08, 2.1)
 
 [sub_resource type="BoxMesh" id="mesh1"]
-size = Vector3(1.55, 0.22, 2.0)
+size = Vector3(1.55, 0.22, 2)
 
 [sub_resource type="BoxMesh" id="mesh2"]
 size = Vector3(1.6, 1.25, 0.08)
@@ -16,17 +16,75 @@ size = Vector3(1.6, 1.25, 0.08)
 [sub_resource type="BoxMesh" id="mesh3"]
 size = Vector3(1.6, 0.6, 0.07)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_c5pgr"]
+load_path = "res://.godot/imported/mugre_chorreos.png-57f5784abfbb6442b83fc56ce99a13c6.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_chqq1"]
+load_path = "res://.godot/imported/mugre_ruido.png-3ad4548d3b045087bf3135398f28d019.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kps0y"]
+load_path = "res://.godot/imported/mugre_piedra.png-e563d92dbd43c3bc45cb6c9ea56defe5.s3tc.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flfby"]
+resource_name = "tela_colchon"
+render_priority = 0
+shader = ExtResource("3_rrraa")
+shader_parameter/mugre_ruido = SubResource("CompressedTexture2D_chqq1")
+shader_parameter/mugre_chorreos = SubResource("CompressedTexture2D_c5pgr")
+shader_parameter/mugre = 1.4
+shader_parameter/descascarado = 0.0
+shader_parameter/color_debajo = Color(0.52, 0.48, 0.41, 1)
+shader_parameter/humedad_altura = 0.0
+shader_parameter/grietas = 0.0
+shader_parameter/desaturar = 0.25
+shader_parameter/niveles_piso = Vector2(-0.4, 2.35)
+shader_parameter/niveles_techo = Vector2(2.25, 5.19)
+shader_parameter/tinte = Color(0.55, 0.5, 0.42, 1)
+shader_parameter/textura = SubResource("CompressedTexture2D_kps0y")
+shader_parameter/normal_fuerza = 0.0
+shader_parameter/rugosidad = 0.95
+shader_parameter/metalico = 0.0
+shader_parameter/escala_uv = Vector3(2.5, 2.5, 2.5)
+shader_parameter/desfase_uv = Vector3(0, 0, 0)
+shader_parameter/nitidez = 6.0
+
 [sub_resource type="BoxMesh" id="mesh4"]
 size = Vector3(0.6, 0.12, 0.35)
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mc2bi"]
+load_path = "res://.godot/imported/mugre_chorreos.png-57f5784abfbb6442b83fc56ce99a13c6.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rafq5"]
+load_path = "res://.godot/imported/mugre_ruido.png-3ad4548d3b045087bf3135398f28d019.s3tc.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kvtav"]
+load_path = "res://.godot/imported/mugre_piedra.png-e563d92dbd43c3bc45cb6c9ea56defe5.s3tc.ctex"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o0uv2"]
+resource_name = "tela_colchon"
+render_priority = 0
+shader = ExtResource("3_rrraa")
+shader_parameter/mugre_ruido = SubResource("CompressedTexture2D_rafq5")
+shader_parameter/mugre_chorreos = SubResource("CompressedTexture2D_mc2bi")
+shader_parameter/mugre = 1.4
+shader_parameter/descascarado = 0.0
+shader_parameter/color_debajo = Color(0.52, 0.48, 0.41, 1)
+shader_parameter/humedad_altura = 0.0
+shader_parameter/grietas = 0.0
+shader_parameter/desaturar = 0.25
+shader_parameter/niveles_piso = Vector2(-0.4, 2.35)
+shader_parameter/niveles_techo = Vector2(2.25, 5.19)
+shader_parameter/tinte = Color(0.55, 0.5, 0.42, 1)
+shader_parameter/textura = SubResource("CompressedTexture2D_kvtav")
+shader_parameter/normal_fuerza = 0.0
+shader_parameter/rugosidad = 0.95
+shader_parameter/metalico = 0.0
+shader_parameter/escala_uv = Vector3(2.5, 2.5, 2.5)
+shader_parameter/desfase_uv = Vector3(0, 0, 0)
+shader_parameter/nitidez = 6.0
+
 [sub_resource type="BoxMesh" id="mesh5"]
 size = Vector3(0.6, 0.12, 0.35)
-
-[sub_resource type="BoxMesh" id="mesh6"]
-size = Vector3(1.7, 0.06, 1.2)
-
-[sub_resource type="BoxMesh" id="mesh7"]
-size = Vector3(0.3, 0.5, 1.0)
 
 [sub_resource type="CylinderMesh" id="mesh8"]
 top_radius = 0.045
@@ -62,72 +120,62 @@ size = Vector3(1.65, 0.7, 2.15)
 [sub_resource type="BoxShape3D" id="shape1"]
 size = Vector3(1.65, 1.4, 0.12)
 
-[node name="Cama" type="StaticBody3D"]
+[node name="Cama" type="StaticBody3D" unique_id=1617498895]
 
-[node name="P0" type="MeshInstance3D" parent="."]
+[node name="P0" type="MeshInstance3D" parent="." unique_id=2118756260]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
 material_override = ExtResource("m1")
 mesh = SubResource("mesh0")
 
-[node name="Colchon" type="MeshInstance3D" parent="."]
+[node name="Colchon" type="MeshInstance3D" parent="." unique_id=103452627]
 transform = Transform3D(0.999781, -0.0209424, 0, 0.0209424, 0.999781, 0, 0, 0, 1, 0, 0.53, 0.02)
 material_override = ExtResource("m0")
 mesh = SubResource("mesh1")
 
-[node name="Cabecera" type="MeshInstance3D" parent="."]
+[node name="Cabecera" type="MeshInstance3D" parent="." unique_id=77411673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -1.05)
 material_override = ExtResource("m1")
 mesh = SubResource("mesh2")
 
-[node name="P3" type="MeshInstance3D" parent="."]
+[node name="P3" type="MeshInstance3D" parent="." unique_id=1397029720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 1.05)
 material_override = ExtResource("m1")
 mesh = SubResource("mesh3")
 
-[node name="Almohada1" type="MeshInstance3D" parent="."]
+[node name="Almohada1" type="MeshInstance3D" parent="." unique_id=342837956]
 transform = Transform3D(0.988403, 0.0615215, 0.138834, -0.0522085, 0.996197, -0.0697565, -0.142598, 0.0616992, 0.987856, -0.38, 0.7, -0.8)
-material_override = ExtResource("m2")
+material_override = SubResource("ShaderMaterial_flfby")
 mesh = SubResource("mesh4")
 
-[node name="P5" type="MeshInstance3D" parent="."]
+[node name="P5" type="MeshInstance3D" parent="." unique_id=871554877]
 transform = Transform3D(0.968807, -0.0593753, -0.240597, 0.0866783, 0.990737, 0.104528, 0.232162, -0.122122, 0.96498, 0.4, 0.68, -0.78)
-material_override = ExtResource("m2")
+material_override = SubResource("ShaderMaterial_o0uv2")
 mesh = SubResource("mesh5")
 
-[node name="Frazada" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.991718, 0.107905, 0.0696609, -0.104385, 0.993159, -0.052336, -0.0748316, 0.0446309, 0.996197, 0.05, 0.66, 0.45)
-material_override = ExtResource("m2")
-mesh = SubResource("mesh6")
-
-[node name="Caida" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.173225, 0.982409, 0.0697565, -0.984808, 0.173648, 0, -0.0121131, -0.0686967, 0.997564, 0.86, 0.42, 0.45)
-material_override = ExtResource("m2")
-mesh = SubResource("mesh7")
-
-[node name="P8" type="MeshInstance3D" parent="."]
+[node name="P8" type="MeshInstance3D" parent="." unique_id=282706813]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.725, -1.05)
 material_override = ExtResource("m1")
 mesh = SubResource("mesh8")
 
-[node name="P9" type="MeshInstance3D" parent="."]
+[node name="P9" type="MeshInstance3D" parent="." unique_id=688726055]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.375, 1.05)
 material_override = ExtResource("m1")
 mesh = SubResource("mesh9")
 
-[node name="P10" type="MeshInstance3D" parent="."]
+[node name="P10" type="MeshInstance3D" parent="." unique_id=1499154185]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.725, -1.05)
 material_override = ExtResource("m1")
 mesh = SubResource("mesh10")
 
-[node name="P11" type="MeshInstance3D" parent="."]
+[node name="P11" type="MeshInstance3D" parent="." unique_id=1609179448]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.375, 1.05)
 material_override = ExtResource("m1")
 mesh = SubResource("mesh11")
 
-[node name="Col0" type="CollisionShape3D" parent="."]
+[node name="Col0" type="CollisionShape3D" parent="." unique_id=1279738457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
 shape = SubResource("shape0")
 
-[node name="Col1" type="CollisionShape3D" parent="."]
+[node name="Col1" type="CollisionShape3D" parent="." unique_id=1223669064]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -1.05)
 shape = SubResource("shape1")
