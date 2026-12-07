@@ -318,14 +318,17 @@ func _portazo_lejano() -> void:
 	_player.sacudir(0.03, 0.5)
 
 
-## La llave dorada se parte: apagon, golpe y un susurro.
+## La llave dorada (cebo) se parte: apagon, silencio... y el screamer.
 func _susto_llave() -> void:
 	get_tree().call_group("lamparas", "apagon", 3.2)
 	_linterna.apagon(2.4)
 	_sonido(GOLPE, 2.0)
-	_hud.destello(0.9, 2.2)
-	_player.sacudir(0.06, 0.8)
+	_player.sacudir(0.03, 0.5)
+	await get_tree().create_timer(0.9).timeout
+	Screamer.lanzar(get_tree())
+	_player.sacudir(0.09, 1.2)
 	await get_tree().create_timer(1.4).timeout
+	_hud.destello(0.5, 1.5)
 	_sonido(SUSURRO, -4.0)
 
 
