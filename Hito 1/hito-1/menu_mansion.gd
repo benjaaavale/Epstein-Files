@@ -29,6 +29,16 @@ const CONTROLES := [
 	["ESC", "Pausa"],
 ]
 
+const CREDITOS := [
+	["DESARROLLO", "Matías Jofré · Equipo CC5408"],
+	["MOBILIARIO Y TEXTURAS", "Diseño y generación asistida — Claude (Anthropic)"],
+	["GRÁFICOS DE PISTAS", "Textos y señales en muro — Gemini (Google)"],
+	["ÍCONOS (CC BY 3.0)", "Game-icons.net — Lever & Sunken Eye (Lorc)"],
+	["ÍCONOS (CC BY 3.0)", "Game-icons.net — 3D Hammer & Wooden Crate (Delapouite)"],
+	["ÍCONOS (CC BY 3.0)", "Game-icons.net — Key (sbed)"],
+	["MÚSICA", "\"Beast's Den\" (獣の棲む) — Yuli (Yuli Audio Craft) / DOVA-SYNDROME"],
+]
+
 var activo := false
 
 var _camara: Camera3D
@@ -47,6 +57,7 @@ var _latido: AudioStreamPlayer
 var _negro: ColorRect
 var _opciones: PanelOpciones
 var _ayuda: Control
+var _creditos: Control
 var _saliendo := false
 var _plano := 0
 var _t := 0.0
@@ -217,13 +228,18 @@ func _construir() -> void:
 	_boton("I.", "ENTRAR", _on_jugar)
 	_boton("II.", "CÓMO JUGAR", _abrir_ayuda)
 	_boton("III.", "OPCIONES", func() -> void: _opciones.abrir())
-	_boton("IV.", "SALIR", func() -> void: get_tree().quit())
+	_boton("IV.", "CRÉDITOS", _abrir_creditos)
+	_boton("V.", "SALIR", func() -> void: get_tree().quit())
 
 	var aviso := UIEstilo.label("JUEGA A OSCURAS Y CON AUDÍFONOS", 11, Color(UIEstilo.HUESO, 0.35), true)
-	aviso.anchor_left = 0.09
+	aviso.anchor_left = 1.0
+	aviso.anchor_right = 1.0
 	aviso.anchor_top = 1.0
 	aviso.anchor_bottom = 1.0
-	aviso.offset_top = -64.0
+	aviso.offset_left = -450.0
+	aviso.offset_right = -60.0
+	aviso.offset_top = -40.0
+	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	raiz.add_child(aviso)
 	var estudio := UIEstilo.label("MATIAS JOFRÉ  ·  CC5408", 10, Color(UIEstilo.HUESO, 0.3), true)
 	estudio.anchor_left = 0.09
@@ -234,6 +250,8 @@ func _construir() -> void:
 
 	_ayuda = _construir_ayuda()
 	raiz.add_child(_ayuda)
+	_creditos = _construir_creditos()
+	raiz.add_child(_creditos)
 	_opciones = PanelOpciones.new()
 	raiz.add_child(_opciones)
 
@@ -375,6 +393,50 @@ func _abrir_ayuda() -> void:
 	_ayuda.modulate.a = 0.0
 	create_tween().tween_property(_ayuda, "modulate:a", 1.0, 0.2)
 
+func _construir_creditos() -> Control:
+	var panel := Control.new()
+	UIEstilo.llenar(panel)
+	panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	panel.visible = false
+	var fondo := ColorRect.new()
+	fondo.color = Color(0, 0, 0, 0.92)
+	UIEstilo.llenar(fondo)
+	panel.add_child(fondo)
+	var col := UIEstilo.columna_izquierda(720.0, 560.0)
+	panel.add_child(col)
+	col.add_child(UIEstilo.label("— RECONOCIMIENTOS Y RECURSOS", 11, UIEstilo.SANGRE, true))
+	col.add_child(TituloTerror.new("CRÉDITOS", 54))
+	col.add_child(Rasgo.new(300.0))
+	col.add_child(UIEstilo.espacio(8))
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(680, 290)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	col.add_child(scroll)
+	var grilla := GridContainer.new()
+	grilla.columns = 2
+	grilla.add_theme_constant_override("h_separation", 28)
+	grilla.add_theme_constant_override("v_separation", 8)
+	grilla.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c in CREDITOS:
+		var categoria := UIEstilo.label(c[0], 13, UIEstilo.SANGRE, true)
+		categoria.custom_minimum_size.x = 190
+		grilla.add_child(categoria)
+		var detalle := UIEstilo.label(c[1], 14, Color(UIEstilo.HUESO, 0.85))
+		detalle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		detalle.custom_minimum_size.x = 440
+		grilla.add_child(detalle)
+	scroll.add_child(grilla)
+	col.add_child(UIEstilo.espacio(12))
+	var volver := MenuBoton.new("VOLVER", 20)
+	volver.pressed.connect(func() -> void: panel.visible = false)
+	col.add_child(volver)
+	return panel
+
+
+func _abrir_creditos() -> void:
+	_creditos.visible = true
+	_creditos.modulate.a = 0.0
+	create_tween().tween_property(_creditos, "modulate:a", 1.0, 0.2)
 
 func _input(event: InputEvent) -> void:
 	if not activo or _saliendo:
@@ -384,6 +446,8 @@ func _input(event: InputEvent) -> void:
 			_opciones.cerrar()
 		elif _ayuda.visible:
 			_ayuda.visible = false
+		elif _creditos.visible:
+			_creditos.visible = false
 		get_viewport().set_input_as_handled()
 
 
